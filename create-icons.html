@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DiffCheck Icon Generator</title>
+  <style>
+    body { font-family: sans-serif; padding: 30px; background: #f9fafb; }
+    h2 { margin-bottom: 20px; }
+    .row { display: flex; gap: 30px; align-items: flex-end; margin-bottom: 20px; }
+    .item { text-align: center; }
+    .item p { margin-top: 8px; font-size: 12px; color: #6b7280; }
+    a { display: inline-block; margin-top: 6px; font-size: 12px; color: #2563eb; }
+    canvas { border: 1px solid #e5e7eb; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h2>DiffCheck Icon Generator</h2>
+  <p style="color:#6b7280;margin-bottom:20px">
+    Right-click each canvas → "Save image as" → save to <code>icons/</code> folder with the correct filename.
+  </p>
+  <div class="row" id="canvases"></div>
+
+  <script>
+    const sizes = [
+      { size: 128, file: 'icon128.png' },
+      { size: 48,  file: 'icon48.png'  },
+      { size: 16,  file: 'icon16.png'  },
+    ];
+
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const r = size * 0.15; // corner radius
+      const s = size;
+
+      // Background rounded rect
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(s - r, 0);
+      ctx.quadraticCurveTo(s, 0, s, r);
+      ctx.lineTo(s, s - r);
+      ctx.quadraticCurveTo(s, s, s - r, s);
+      ctx.lineTo(r, s);
+      ctx.quadraticCurveTo(0, s, 0, s - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.closePath();
+      ctx.fillStyle = '#2563eb';
+      ctx.fill();
+
+      if (size >= 32) {
+        // "⇄" symbol
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `bold ${Math.round(s * 0.5)}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('⇄', s / 2, s / 2);
+      } else {
+        // Tiny icon: just white "D"
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `bold ${Math.round(s * 0.6)}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('D', s / 2, s / 2);
+      }
+    }
+
+    const container = document.getElementById('canvases');
+    sizes.forEach(({ size, file }) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'item';
+
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      drawIcon(canvas, size);
+
+      const label = document.createElement('p');
+      label.textContent = `${size}×${size} → ${file}`;
+
+      wrap.appendChild(canvas);
+      wrap.appendChild(label);
+      container.appendChild(wrap);
+    });
+  </script>
+</body>
+</html>

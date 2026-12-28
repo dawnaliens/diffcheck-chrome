@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiffCheck</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">⇄</span>
+      <span class="logo-text">Diff<span class="logo-accent">Check</span></span>
+    </div>
+    <a class="header-link" href="https://diffcheck.org" target="_blank">diffcheck.org ↗</a>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="text-diff">Text Diff</button>
+    <button class="tab" data-tab="json-diff">JSON Diff</button>
+    <button class="tab" data-tab="formatter">JSON</button>
+    <button class="tab" data-tab="base64">Base64</button>
+    <button class="tab" data-tab="counter">Counter</button>
+  </nav>
+
+  <!-- Text Diff -->
+  <section class="panel active" id="panel-text-diff">
+    <div class="input-group">
+      <label class="input-label">ORIGINAL</label>
+      <textarea id="diff-original" placeholder="Paste original text, code, or JSON here..."></textarea>
+    </div>
+    <div class="input-group">
+      <label class="input-label">MODIFIED</label>
+      <textarea id="diff-modified" placeholder="Paste modified text, code, or JSON here..."></textarea>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" id="btn-compare">Compare</button>
+      <div class="mode-group">
+        <button class="mode-btn active" data-mode="lines">Lines</button>
+        <button class="mode-btn" data-mode="words">Words</button>
+        <button class="mode-btn" data-mode="chars">Chars</button>
+      </div>
+      <button class="btn btn-ghost" id="btn-swap">⇅ Swap</button>
+      <button class="btn btn-ghost" id="btn-clear-diff">Clear</button>
+    </div>
+    <div class="result-area" id="diff-result"></div>
+  </section>
+
+  <!-- JSON Diff -->
+  <section class="panel" id="panel-json-diff">
+    <div class="input-group">
+      <label class="input-label">ORIGINAL JSON</label>
+      <textarea id="jdiff-original" placeholder='{"key": "value"}'></textarea>
+    </div>
+    <div class="input-group">
+      <label class="input-label">MODIFIED JSON</label>
+      <textarea id="jdiff-modified" placeholder='{"key": "new value"}'></textarea>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" id="btn-json-compare">Compare</button>
+      <button class="btn btn-ghost" id="btn-clear-jdiff">Clear</button>
+    </div>
+    <div class="result-area" id="jdiff-result"></div>
+  </section>
+
+  <!-- JSON Formatter -->
+  <section class="panel" id="panel-formatter">
+    <div class="toolbar toolbar-top">
+      <button class="btn btn-primary" id="btn-format">Format</button>
+      <button class="btn btn-ghost" id="btn-minify">Minify</button>
+      <button class="btn btn-ghost" id="btn-copy-json">Copy</button>
+      <button class="btn btn-ghost" id="btn-clear-json">Clear</button>
+    </div>
+    <div id="json-status" class="status-bar"></div>
+    <textarea id="json-input" class="full-height" placeholder='Paste JSON here...'></textarea>
+  </section>
+
+  <!-- Base64 -->
+  <section class="panel" id="panel-base64">
+    <div class="input-group">
+      <label class="input-label">INPUT</label>
+      <textarea id="b64-input" placeholder="Paste text or Base64 here..."></textarea>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" id="btn-encode">Encode</button>
+      <button class="btn btn-primary" id="btn-decode">Decode</button>
+      <button class="btn btn-ghost" id="btn-copy-b64">Copy</button>
+      <button class="btn btn-ghost" id="btn-clear-b64">Clear</button>
+    </div>
+    <div id="b64-status" class="status-bar"></div>
+    <div class="input-group">
+      <label class="input-label">OUTPUT</label>
+      <textarea id="b64-output" placeholder="Result will appear here..." readonly></textarea>
+    </div>
+  </section>
+
+  <!-- Word Counter -->
+  <section class="panel" id="panel-counter">
+    <div class="input-group">
+      <label class="input-label">TEXT</label>
+      <textarea id="counter-input" class="full-height" placeholder="Paste text here to count..."></textarea>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-words">0</div>
+        <div class="stat-label">Words</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-chars">0</div>
+        <div class="stat-label">Characters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-chars-no-space">0</div>
+        <div class="stat-label">No Spaces</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-lines">0</div>
+        <div class="stat-label">Lines</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-sentences">0</div>
+        <div class="stat-label">Sentences</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-paragraphs">0</div>
+        <div class="stat-label">Paragraphs</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="tools/diff.js"></script>
+  <script src="tools/jsondiff.js"></script>
+  <script src="tools/formatter.js"></script>
+  <script src="tools/base64.js"></script>
+  <script src="tools/counter.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Local files and packaging output
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.crx
+*.zip
+*.bundle
+node_modules/
+
+# Local store artwork and screenshot drafts
+/*.png
+/screenshots/
